@@ -42,7 +42,7 @@ using System.Diagnostics;
 
 namespace Oxide.Plugins
 {
-    [Info("Copy Paste", "misticos", "4.3.1")]
+    [Info("Copy Paste", "misticos", "4.3.2")]
     [Description("Copy and paste buildings to save them or move them")]
     public class CopyPaste : CovalencePlugin
     {
@@ -878,10 +878,7 @@ namespace Oxide.Plugins
                     continue;
 
                 var connections = link.connections;
-                if (connections == null)
-                    continue;
-
-                for (var j = 0; j < connections.Count; j++)
+                for (var j = 0; j < connections.Length; j++)
                 {
                     var neighbor = connections[j].owner as BuildingBlock;
                     if (neighbor != null && neighbor.IsValid() && !houseList.Contains(neighbor) && scannedPositions.Add(neighbor.transform.position))
@@ -2018,7 +2015,7 @@ namespace Oxide.Plugins
                 {
                     EntityLink link = links[j];
                     ConstructionSocket socket = link.socket as ConstructionSocket;
-                    if (socket == null || !socket.male || link.connections.Count != 0 || !IsFloorFrameSocket(socket))
+                    if (socket == null || !socket.male || !link.IsEmpty() || !IsFloorFrameSocket(socket))
                         continue;
 
                     if (floorFrameTargets == null)
