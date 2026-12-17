@@ -42,7 +42,7 @@ using System.Diagnostics;
 
 namespace Oxide.Plugins
 {
-    [Info("Copy Paste", "misticos", "4.3.2")]
+    [Info("Copy Paste", "misticos", "4.3.3")]
     [Description("Copy and paste buildings to save them or move them")]
     public class CopyPaste : CovalencePlugin
     {
@@ -1019,9 +1019,9 @@ namespace Oxide.Plugins
             if (buildingblock != null)
             {
                 data.Add("grade", buildingblock.grade);
-                if (buildingblock.customColour != 0)
+                if (buildingblock.colorId != 0)
                 {
-                    data.Add("customColour", buildingblock.customColour);
+                    data.Add("customColour", buildingblock.colorId);
                 }
 
                 if (buildingblock.HasWallpaper(0))
@@ -2680,7 +2680,7 @@ namespace Oxide.Plugins
                 buildingBlock.ResetUpkeepTime();
                 object customColour;
                 if (data.TryGetValue("customColour", out customColour))
-                    buildingBlock.SetCustomColour(Convert.ToUInt32(customColour));
+                    buildingBlock.SetColorId(Convert.ToUInt32(customColour));
 
                 object rawValue;
                 for (int side = 0; side <= 1; side++)
